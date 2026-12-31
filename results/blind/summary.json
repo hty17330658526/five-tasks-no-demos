@@ -1,0 +1,51 @@
+{
+  "episodes": 50000,
+  "plan_digest": "5c56f0dec29b0d93927cf98c6adc96da94c2c53709d0d1e7b4fff815eaa47d95",
+  "records_digest": "22acfbcc2ffe3aff5c6806a057ea8367c10564e3aae702a72ab18eeb24d861b9",
+  "resumed_at": 8345,
+  "run_s": 13157.935,
+  "stats": {
+    "airpods_insert 0mm": {
+      "n": 5000,
+      "ok": 5000
+    },
+    "airpods_insert 5mm": {
+      "n": 5000,
+      "ok": 5000
+    },
+    "jepa_arrange 0mm": {
+      "n": 5000,
+      "ok": 5000
+    },
+    "jepa_arrange 5mm": {
+      "n": 5000,
+      "ok": 5000
+    },
+    "jepa_perturb 0mm": {
+      "n": 5000,
+      "ok": 5000
+    },
+    "jepa_perturb 5mm": {
+      "n": 5000,
+      "ok": 5000
+    },
+    "marker_insert 0mm": {
+      "n": 5000,
+      "ok": 5000
+    },
+    "marker_insert 5mm": {
+      "n": 5000,
+      "ok": 5000
+    },
+    "rubiks_turn 0mm": {
+      "n": 5000,
+      "ok": 5000
+    },
+    "rubiks_turn 5mm": {
+      "face turn or bimanual grip": 1,
+      "n": 5000,
+      "ok": 4999
+    }
+  },
+  "workers": 3
+}

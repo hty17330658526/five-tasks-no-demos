@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 KB 双臂操作挑战 · 本地实验</title>
+<style>
+:root{color-scheme:light;--ink:#142c43;--muted:#52697c;--line:#d7e1e6;--teal:#00796b;--warm:#b4542f}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f7;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1232px;margin:auto;padding:32px clamp(16px,4vw,44px) 58px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;line-height:1.2;margin:12px 0}
+h2{font-size:22px;letter-spacing:-.04em;margin-top:32px}
+h3{font-size:22px;line-height:1.4}
+p{color:var(--muted)}
+small,.small{font-size:12px;color:var(--muted)}
+button,select{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid var(--line);border-radius:7px;padding:6px 11px;font-weight:550;transition:background .18s}
+button:hover,select:hover{background:#edf3f7}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f89e4f;outline-offset:3px}
+a{color:var(--teal);text-underline-offset:3px}
+.flex,.top,.kicker,.stat,.foot,.tabs,.bar,.segments{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top,.foot{justify-content:space-between}
+.kicker{font:600 12px ui-monospace,monospace;letter-spacing:.09em;color:#35647b}
+.square{display:grid;grid-template-columns:8px 8px;gap:2px;transform:rotate(-12deg)}
+.square i{width:8px;height:8px;background:var(--ink)}.square i:last-child{background:#0a9882}
+.tag{display:inline-block;color:#076859;background:#e1f3ef;border-radius:5px;padding:3px 9px;font-weight:600;font-size:12px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px #253a5210}
+.tabs{margin:25px 0 12px;gap:7px}
+.tabs button{font-size:14px;line-height:1.6;padding:8px 14px;white-space:nowrap}
+.tabs b{font:12px ui-monospace,monospace;margin-right:7px;opacity:.7}
+button[aria-pressed=true],.primary{color:#fff;background:var(--ink);border-color:var(--ink)}
+button[aria-pressed=true]:hover,.primary:hover{background:#2b485f}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.left{min-width:0}
+.stage{position:relative;width:100%;aspect-ratio:1.65;min-height:340px;background:#e3edf0;overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.overlay{position:absolute;inset:14px 14px auto 14px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+#phase,.views{background:#ffffffef;padding:5px 9px;border-radius:6px;font-size:13px;box-shadow:0 2px 5px #45576713}
+#phase{display:flex;align-items:center;gap:6px;color:#152d43;font-weight:650}
+#phase:before{display:inline-block;content:'';width:7px;height:7px;border-radius:100%;background:#0a917e}
+.views{display:flex;gap:2px;pointer-events:all;padding:3px}
+.views button{font-size:12px;background:transparent;padding:3px 8px;border:none;border-radius:5px}
+.views button:hover{background:#dce7ed}
+.views button[aria-pressed=true]{background:#dbe9f0;color:var(--ink)}
+.views button:last-child{font-size:17px;line-height:1;padding:0 6px}
+#callout{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:12%;background:#9d491e;color:#fff;font-size:14px;border-radius:6px;padding:6px 12px;pointer-events:none}
+#hint{position:absolute;bottom:10px;right:16px;color:#415c71cc;font-size:12px;pointer-events:none}
+.bar{flex-wrap:nowrap;padding:13px 16px;gap:12px;font-size:13px}.bar #play{min-width:60px;padding:5px 10px}
+.track{position:relative;flex:1;min-width:45px;display:flex;height:24px}
+input[type=range]{margin:0;accent-color:var(--teal);width:100%;cursor:pointer}
+#clock,.num,.seed,.digits,td:not(:first-child){font-variant-numeric:tabular-nums}
+#clock{font:12px ui-monospace,monospace;white-space:nowrap}
+#pin{position:absolute;top:0;bottom:0;width:2px;background:#dd7b49;pointer-events:none}
+#rate{padding:4px 6px}
+aside{padding:24px 22px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+aside .desc{font-size:14px;line-height:1.78}
+#detail{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+.stat{justify-content:space-between;border-bottom:1px solid #ebeff2;padding:6px 0}
+.stat span{font-size:13px;color:var(--muted)}
+.stat strong{font-size:18px;font-weight:600}.seed{font:11px ui-monospace,monospace;letter-spacing:0;color:#56697b}
+#jump{color:var(--teal);background:#edf8f5;border-color:#c0e5de;font-size:14px}
+#jump:hover{background:#dbf0ec}
+.segments{gap:6px}.segments button{flex:1;font-size:12px;padding:4px 3px}
+[hidden]{display:none!important}
+.under{margin:10px 0 0;line-height:1.8}
+#caption{margin:9px 0 13px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+td,th{padding:12px 18px;white-space:nowrap;border-bottom:1px solid #e6ecef}
+th{color:#4a6173;font-weight:600;background:#eff3f5;font-size:13px}
+td:first-child,th:first-child{text-align:left;font-weight:550}
+tr:last-child td{border:0}
+.pass{color:var(--teal);font-weight:620}.fail{color:#af491f;font-weight:620}
+.sub{font-size:13px;color:var(--muted);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px}
+.note{padding:18px 22px;border-left:3px solid #428e91;background:#ebf2f3}
+.note p{font-size:14px;margin-top:5px}
+details{margin-top:24px}
+summary{padding:15px 20px;cursor:pointer;font-weight:600}
+.inside{padding:0 20px 20px;font-size:14px}
+pre{overflow:auto;padding:18px;border-radius:8px;background:#12283b;color:#eaf6fc;font-size:12px;line-height:1.65}
+.foot{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr) 250px}aside{padding:16px 14px;gap:10px}.stage{min-height:350px}.tabs button{padding:7px 10px}.bar{gap:8px;padding:10px}.grid{gap:10px}td,th{padding:10px 13px}}
+@media(max-width:760px){main{padding-top:20px}.player,.grid{display:block}.stage{aspect-ratio:1.34;min-height:248px}aside{border:0;border-top:1px solid var(--line);padding:18px 16px}.bar{padding:11px;gap:7px}.bar #play{min-width:48px;padding:4px}#clock{font-size:11px}#rate{font-size:12px;padding:4px 2px}
+.tabs{margin-top:18px;gap:6px}.tabs button{flex:1;padding:7px 11px;font-size:13px}.tabs b{display:none}
+.note{margin-bottom:10px}#hint{font-size:10px;bottom:5px;right:9px}
+.overlay{inset:9px 8px auto}#phase{font-size:12px;padding:5px 6px}.views button{padding:3px 6px;font-size:11px}
+.kicker{font-size:10px}.stat{padding:3px 0}.stat strong{font-size:16px}h3{font-size:20px}.top .small{display:none}.sub{font-size:12px}
+td,th{padding:10px 12px;font-size:13px}td:first-child,th:first-child{position:sticky;left:0;background:#f1f5f6}
+}
+#variants button{white-space:nowrap}
+#variants{gap:3px}#variants button{padding:6px}
+#jump:hover,#contrasts button:hover{background:#dbf0ec}
+#contrasts button{font-size:13px;color:#075c59;padding:4px 11px}
+#ctitle{line-height:1.35}
+.warm{background:#fff1e8;color:#98441e}
+#phase.miss:before{background:var(--warm)}
+#versions{gap:6px;margin:12px 0}#versions button{font-size:14px}
+#coverage{line-height:1.8}
+.missbox{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 16px;margin-top:16px;background:#fff7ee;border:1px solid #f3dcc4;border-radius:9px;flex-wrap:wrap}
+.missbox p{font-size:14px;color:#754726;flex:1 1 380px}
+.missbox button,#returnDemo{color:#873d18;border-color:#e2c4a8;font-size:13px}
+#joint{color:#ad4717}
+#scatter{display:grid;grid-template-columns:minmax(270px,420px) 1fr;gap:24px;padding:18px 28px;align-items:center;margin-top:18px}
+#scatter p{font-size:14px;margin:8px 0 12px}
+#scatter h3{font-size:19px}
+#scatter svg{display:block;width:100%;height:auto;font:11px ui-monospace,monospace;color:#506677}
+#scatter button{font-size:13px}
+#scatter .dot{fill:#00776d;opacity:.65}
+#scatter .cross{stroke:#b94312;stroke-width:1.5;fill:none}
+#scatter svg[data-show=pass] .cross,#scatter svg[data-show=fail] .dot{display:none}
+#scatter svg .mark:hover{stroke:#182c37;stroke-width:2.8;opacity:1}
+.dot-label{color:#00776d}.cross-label{color:#b94312}
+@media(max-width:750px){#scatter{display:flex;flex-direction:column-reverse;gap:8px;padding:16px}}
+.subpanel{margin-top:14px}
+#score .bound{display:none;font-weight:400;color:var(--muted)}
+#score small{font-size:13px;margin-left:.7em;color:inherit}
+@media(max-width:750px){
+ #score .wideonly{display:none}
+ #score .bound,#score small{display:block;margin:0;font-size:11px}
+ #score td,#score th,#contrasts td,#contrasts th{font-size:12px;padding:10px 7px;white-space:normal}
+ #score td:first-child,#score th:first-child,#contrasts td:first-child,#contrasts th:first-child{position:static;background:transparent}
+ #score th:first-child,#contrasts th:first-child{background:#eff3f5}
+ #score td:not(:first-child),#contrasts td:not(:first-child){white-space:nowrap}
+ #contrasts button{font-size:12px;padding:4px 6px}
+ #versions button{font-size:12px;flex:1;padding:6px 3px}
+}
+@media(max-width:560px){
+ .tabs{display:grid;grid-template-columns:repeat(6,1fr)}
+ .tabs button{grid-column:span 2;padding:7px 4px}
+ .tabs button:nth-child(n+4){grid-column:span 3}
+ .views button{padding:4px}
+}
+</style></head><body>
+<main>
+<header><div class="top"><div class="kicker"><span class="square"><i></i><i></i><i></i><i></i></span>HEURISTIC LEARNING &nbsp; / &nbsp; MuJoCo</div>
+<span class="small">双臂 PiPER &nbsp;·&nbsp; CPU 物理仿真 &nbsp;·&nbsp; 无示教数据</span></div>
+<h1>5 KB 双臂操作挑战</h1>
+<p id="intro"></p></header>
+<div class="tabs" id="tabs" role="group" aria-label="选择任务"></div>
+<div class="panel player">
+ <div class="left">
+  <div class="stage" id="stage">
+   <canvas id="canvas" tabindex="0" aria-label="双臂操作仿真。拖动以旋转视角，空格切换播放，方向键快进或快退。"></canvas>
+   <div class="overlay"><span id="phase"></span><div class="views" id="views">
+    <button data-view="work">操作区</button><button data-view="top">俯视</button>
+    <button data-view="wide">全景</button><button id="reset" title="重置视角" aria-label="重置视角">↺</button>
+   </div></div>
+   <div id="callout" hidden></div><div id="hint">拖动旋转 · 滚轮缩放</div>
+  </div>
+  <div class="bar"><button class="primary" id="play">播放</button>
+   <div class="track"><input type="range" id="time" aria-label="仿真时间" value="0" min="0" max="10000" step="1"><i id="pin"></i></div>
+   <output id="clock"></output><select id="rate" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
+  </div>
+ </div>
+ <aside>
+   <div class="top"><span class="tag" id="sample">验证集回放</span><span class="small">开局额外偏移 5 mm</span></div>
+   <h3 id="ctitle"></h3>
+   <div class="segments" id="types" role="group" aria-label="受扰类型"><button id="active">抓取前被推</button><button id="placed">放好后被推</button></div>
+   <div class="segments" id="variants" role="group" aria-label="反馈开关" hidden><button id="with">完整策略</button><button id="without">关闭反馈</button><button id="back">回验证集</button></div>
+   <button id="returnDemo" hidden>返回魔方验证集回放</button>
+   <p class="desc" id="why"></p>
+   <button id="jump"></button>
+   <div id="detail"></div>
+   <div class="seed" id="seed"></div>
+ </aside>
+</div>
+<p class="small under" id="origin"></p>
+<section>
+ <h2 id="tabletitle"></h2>
+ <div class="flex" id="versions" role="group" aria-label="切换测试条件" hidden>
+  <button id="primary">主测试 · 3.15.0</button>
+  <button id="upstream">上游版本 · 4.2.0</button>
+  <button id="stress">偏移 8 mm</button>
+ </div>
+ <p id="caption"></p>
+ <div class="panel scroll"><table id="score"></table></div>
+ <p class="sub" id="statsnote"></p>
+ <p class="sub" id="coverage" hidden></p>
+ <div class="missbox" id="failure" hidden>
+   <p>主测试唯一失败的是额外偏移 5 毫米的魔方。右层最终转动 89.986°，比评分器要求的 90° 少 0.014°。本局已计入失败。</p>
+   <button id="seeMiss">查看失败回放</button>
+ </div>
+ <div class="panel" id="scatter" hidden>
+   <svg viewBox="0 0 320 260" id="positions" role="img" aria-label="500 个魔方开局的实际坐标，橙色叉表示失败，绿色点表示成功"></svg>
+   <div>
+    <h3>魔方在哪些起点失手？</h3>
+    <p>图中每个标记对应一个魔方中心的初始位置，原点是支架上的目标中心。<span class="dot-label">● 通过</span>　<span class="cross-label">× 失败</span></p>
+    <p id="directionText"></p>
+    <div class="flex" role="group" aria-label="筛选魔方结果">
+     <button data-show="all" aria-pressed="true">全部</button><button data-show="fail" aria-pressed="false">只看失败</button><button data-show="pass" aria-pressed="false">只看通过</button>
+    </div>
+    <p class="small">按追加位移方向分组是看到结果后做的探索性分析。图中坐标还包含环境原有的随机偏移。</p>
+   </div>
+ </div>
+</section>
+<section id="counterfactual" hidden>
+ <h2>同一个开局，关掉一条反馈会怎样？</h2>
+ <p class="sub">从训练集取每项额外偏移 5 毫米的 180 局，两版各跑一遍。除下表列出的单个改动外，每个任务都保留原来的控制参数和评分规则。点击对照可看同一开局的两种结果。</p>
+ <div class="panel scroll subpanel"><table id="contrasts"></table></div>
+ <p class="sub">回放选取每项第一对完整策略通过、关闭反馈后失败的训练场景，用于说明失败原因。表中统计包含所有 180 对开局，均未计入测试成功率。</p>
+</section>
+<h2>两处影响成功率的改动</h2>
+<div class="grid">
+ <div class="note"><strong>受扰后重查整排字母</strong>
+ <p>旧规则修复 J 后会顺序重抓已经放好的 E 和 P，可能超时。每次释放后重新检查，跳过已就位的字母。同批受扰开发局从 83/100 提高到 100/100。</p></div>
+ <div class="note"><strong>在盒口上方测量水平偏差</strong>
+ <p>关节角平滑变化，夹爪末端仍然可能沿弧线撞上盒沿。先在目标上方 32 毫米处悬停，按耳机实际位置修正后再下降。同批开发局从 123/200 提高到 200/200。</p></div>
+</div>
+<p class="sub">这些是开发过程中的版本对照，部分版本同时改动了多个参数。评测允许读取仿真位姿，结果仅适用于指定工作台、物体几何与扰动范围。耳机任务为一只耳机入槽，魔方任务为支架上单层转动。</p>
+<details class="panel"><summary>查看完整 Python 策略与校验值</summary>
+<div class="inside"><p id="hash" style="overflow-wrap:anywhere"></p><p>字节数含逆运动学、控制参数和所有任务分支。仿真器、评测程序、标准库和 NumPy 在计数外。</p>
+<div class="flex" style="margin-top:12px"><button id="download">保存 policy.py</button><button id="copy">复制代码</button></div><pre id="source"></pre></div></details>
+<div class="foot"><small>物理环境与评分源自 <a href="https://github.com/copula-lab/intact-zero-hl">Copula Lab</a> · 独立重写控制器</small><a href="#tabs">回到回放 ↑</a></div>
+</main>
+<script id="content" type="application/json">__CONTENT__</script>
+<script>
+'use strict';
+__SCENE__
+__APP__
+</script></body></html>

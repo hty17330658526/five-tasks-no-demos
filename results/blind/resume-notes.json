@@ -1,0 +1,13 @@
+{
+  "previous_completed": 8345,
+  "prefix_bytes": 1993883,
+  "prefix_sha256": "9bc404fa0e354312534acbe141abfcf40e53e53517b1cc90a040d155c3aa81a7",
+  "previous_jobs": 10,
+  "resumed_jobs": 3,
+  "nice": 15,
+  "macos_taskpolicy": "-b",
+  "sampled_processes": 6,
+  "sampled_rss_sum_mib": 143.5,
+  "sampled_cpu_percent": 210.9,
+  "note": "Manual pause. No elapsed-time or peak-memory claim for the interrupted segment. RSS and CPU are one sample."
+}

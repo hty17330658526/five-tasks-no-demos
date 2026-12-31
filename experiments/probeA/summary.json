@@ -1,0 +1,22 @@
+{
+  "episodes": 200,
+  "plan_digest": "a83b3896b709365353021684fa0602c42999c545b54aed9c657746df0f324a09",
+  "records_digest": "1c417a50f2b702b44d113f275a2b665fb528f2267a42ab14fcdbb9ca1b81bb7b",
+  "resumed_at": 0,
+  "run_s": 4.263,
+  "stats": {
+    "airpods_insert 0mm": {
+      "n": 100,
+      "not settled": 9,
+      "ok": 63,
+      "stem not touching well floor": 28
+    },
+    "airpods_insert 5mm": {
+      "n": 100,
+      "not settled": 9,
+      "ok": 60,
+      "stem not touching well floor": 31
+    }
+  },
+  "workers": 8
+}

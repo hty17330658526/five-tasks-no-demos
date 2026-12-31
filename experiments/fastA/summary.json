@@ -1,0 +1,18 @@
+{
+  "episodes": 200,
+  "plan_digest": "a83b3896b709365353021684fa0602c42999c545b54aed9c657746df0f324a09",
+  "records_digest": "2474940f3d375d495c6022b702347efa337848e17a86ced680955851bbe6a466",
+  "resumed_at": 0,
+  "run_s": 5.09,
+  "stats": {
+    "airpods_insert 0mm": {
+      "n": 100,
+      "ok": 100
+    },
+    "airpods_insert 5mm": {
+      "n": 100,
+      "ok": 100
+    }
+  },
+  "workers": 8
+}

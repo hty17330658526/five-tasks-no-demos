@@ -1,0 +1,21 @@
+"""Paired development-only ablations of the descent and alignment rule."""
+import subprocess
+from pathlib import Path
+import sys
+p=Path('sim/policy.py')
+v=Path('experiments/guide/policy.txt').read_text()
+alternatives={
+ 'reach':v.replace('.2195','.2207'),
+ 'sense':v.replace("    yield from go(put(.003),245",'''     C+=C-complex(*s.p[i,:2])
+    yield from go(put(.003),245'''),
+ 'sense2':v.replace("     for z in .072,.033:yield from go(put(z),185,0,'guide')",'''     yield from go(put(.032),300,0,'guide')
+     yield from go(put(.032),70,0,'level')
+     C+=C-complex(*s.p[i,:2])
+     yield from go(put(.017),135,0,'insert')'''),
+}
+if __name__=='__main__':
+ for name,s in alternatives.items():
+    if (Path('experiments')/name).exists():
+        continue
+    p.write_text(s)
+    subprocess.run([sys.executable,'bench.py','train',name,'--repeat','probeA'],check=True)

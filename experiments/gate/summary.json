@@ -1,0 +1,50 @@
+{
+  "episodes": 2000,
+  "plan_digest": "99b815314c1bca2e8a21d0b9815e5bcf2fe00790a0c68d1d9fd18ecd564d9fef",
+  "records_digest": "c47a2a58bc203e7a850de3bc713beac414c23db5932840e3803b40982d004224",
+  "resumed_at": 0,
+  "run_s": 137.765,
+  "stats": {
+    "airpods_insert 0mm": {
+      "n": 200,
+      "ok": 200
+    },
+    "airpods_insert 5mm": {
+      "n": 200,
+      "ok": 200
+    },
+    "jepa_arrange 0mm": {
+      "n": 200,
+      "ok": 200
+    },
+    "jepa_arrange 5mm": {
+      "n": 200,
+      "ok": 200
+    },
+    "jepa_perturb 0mm": {
+      "n": 200,
+      "ok": 200
+    },
+    "jepa_perturb 5mm": {
+      "n": 200,
+      "ok": 200
+    },
+    "marker_insert 0mm": {
+      "n": 200,
+      "ok": 200
+    },
+    "marker_insert 5mm": {
+      "n": 200,
+      "ok": 200
+    },
+    "rubiks_turn 0mm": {
+      "n": 200,
+      "ok": 200
+    },
+    "rubiks_turn 5mm": {
+      "n": 200,
+      "ok": 200
+    }
+  },
+  "workers": 10
+}

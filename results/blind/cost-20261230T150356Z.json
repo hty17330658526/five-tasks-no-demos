@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "-B",
+    "-u",
+    "bench.py",
+    "test",
+    "blind",
+    "--jobs",
+    "3",
+    "--resume"
+  ],
+  "elapsed_s": 13158.780096209608,
+  "single_process_peak_mib": 76.109375,
+  "started_at": "2026-12-30T15:03:56.757117+00:00",
+  "system_s": 774.191896,
+  "user_s": 23988.903045
+}

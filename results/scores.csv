@@ -1,0 +1,26 @@
+﻿batch,mujoco,task,extra_mm,success,n,success_rate,familywise_95pct_lower,max_error_mm_p95_on_success,failure_counts
+test,3.15.0,jepa_arrange,0,5000,5000,1.0,0.9989408977717675,0.79005,{}
+test,3.15.0,jepa_perturb,0,5000,5000,1.0,0.9989408977717675,0.802,{}
+test,3.15.0,marker_insert,0,5000,5000,1.0,0.9989408977717675,0.59,{}
+test,3.15.0,airpods_insert,0,5000,5000,1.0,0.9989408977717675,0.036,{}
+test,3.15.0,rubiks_turn,0,5000,5000,1.0,0.9989408977717675,0.331,{}
+test,3.15.0,jepa_arrange,5,5000,5000,1.0,0.9989408977717675,0.794,{}
+test,3.15.0,jepa_perturb,5,5000,5000,1.0,0.9989408977717675,0.801,{}
+test,3.15.0,marker_insert,5,5000,5000,1.0,0.9989408977717675,0.591,{}
+test,3.15.0,airpods_insert,5,5000,5000,1.0,0.9989408977717675,0.036,{}
+test,3.15.0,rubiks_turn,5,4999,5000,0.9998,0.9985149292671512,0.48,"{""face turn or bimanual grip"": 1}"
+upstream,4.2.0,jepa_arrange,0,2000,2000,1.0,0.9973543472409907,0.793,{}
+upstream,4.2.0,jepa_perturb,0,2000,2000,1.0,0.9973543472409907,0.80105,{}
+upstream,4.2.0,marker_insert,0,2000,2000,1.0,0.9973543472409907,0.59,{}
+upstream,4.2.0,airpods_insert,0,2000,2000,1.0,0.9973543472409907,0.036,{}
+upstream,4.2.0,rubiks_turn,0,2000,2000,1.0,0.9973543472409907,0.33205,{}
+upstream,4.2.0,jepa_arrange,5,2000,2000,1.0,0.9973543472409907,0.791,{}
+upstream,4.2.0,jepa_perturb,5,2000,2000,1.0,0.9973543472409907,0.803,{}
+upstream,4.2.0,marker_insert,5,2000,2000,1.0,0.9973543472409907,0.591,{}
+upstream,4.2.0,airpods_insert,5,2000,2000,1.0,0.9973543472409907,0.036,{}
+upstream,4.2.0,rubiks_turn,5,2000,2000,1.0,0.9973543472409907,0.48105,{}
+stress8,3.15.0,jepa_arrange,8,500,500,1.0,,0.8061,{}
+stress8,3.15.0,jepa_perturb,8,500,500,1.0,,0.81505,{}
+stress8,3.15.0,marker_insert,8,500,500,1.0,,0.59305,{}
+stress8,3.15.0,airpods_insert,8,500,500,1.0,,0.036,{}
+stress8,3.15.0,rubiks_turn,8,379,500,0.758,,0.5378,"{""face turn or bimanual grip"": 1, ""right layer not restored"": 11, ""unstable base"": 109}"

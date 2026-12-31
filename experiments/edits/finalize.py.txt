@@ -1,0 +1,40 @@
+"""Apply the last readability changes and parameterize the turn by the fixture pose."""
+from pathlib import Path
+p=Path('experiments/fastB/policy.txt').read_text()
+p=p.replace('from math import *','from math import atan2,cos,sin,sqrt,pi')
+p=p.replace('def arm(B,c,z,a=0,L=0):', '''# XY uses complex coordinates. L is the axial reach for a side grasp.
+def arm(B,c,z,a=0,L=0):''')
+p=p.replace(' t=(d*d+', ' # Project forearm on the shoulder-wrist line, choose the high elbow.\n t=(d*d+')
+p=p.replace(' def step(', '\n def step(').replace(' def glide(', '\n def glide(').replace(' def script(', '\n def script(')
+p=p.replace('  for t in range(1,N+1):','  # Half-cosine with analytic velocity at 500 Hz.\n  for t in range(1,N+1):')
+p=p.replace('   def pair(r,h=0):','   X,Y,Z=s.g[0]\n   center=complex(X,Y)\n   def pair(r,h=0):').replace('*h,.17,-r*j','*h,Z,-r*j')
+start=p.index('   for n1,h,r,f,tag')
+stop=p.index('   yield from s.glide(J,s.home',start)
+p=p[:start]+'''   steps=[(420,.075,0,.035,'align'),(245,0,0,.035,'approach'),
+          (175,0,0,0,'hold'),(230,0,0,0,'shift'),
+          (720,0,1.612,0,'turn'),(220,0,1.612,0,'seat'),
+          (200,0,1.612,.035,'open'),(260,.09,1.612,.035,'back')]
+   for N,h,r,f,tag in steps:
+    # Clear the stand before turning, finish centering afterwards.
+    if tag=='shift':
+     e=center-c
+     c+=e*min(.6,.0033/max(1e-7,abs(e)))
+    if tag=='seat':c=center
+    yield from s.glide(J,pair(r,h),N,f,tag)
+'''+p[stop:]
+p=p.replace('     t+=pi*round','     # Choose one of the two symmetric pinch angles for both ends.\n     t+=pi*round')
+p=p.replace('     t=0,t','     L,r=0,t').replace('     t=(.2186 if pen else .2195),0\n    L,r=t','     L,r=(.2186 if pen else .2195),0')
+p=p.replace('     C+=C-complex','     # Reobserve the held earbud and cancel lateral drift.\n     C+=C-complex')
+p=p.replace('    s.i+=1\n    if letters:\n     s.i=next((k for k in range(len(s.g)) if n.linalg.norm(s.p[k]-s.g[k][:3])>.005 or s.R[k,0]<.998),len(s.g))','''    s.i+=1
+    if letters:
+     # Include previously placed letters in the recovery check.
+     s.i=next((k for k,g in enumerate(s.g)
+       if n.linalg.norm(s.p[k]-g[:3])>.005 or s.R[k,0]<.998),len(s.g))''')
+p=p.replace("    yield from go(put(.003),245,0,'down')","    yield from go(put(.003),245,0,'down')")
+compile(p,'sim/policy.py','exec')
+print(len(p.encode()))
+if __name__=='__main__':
+ import sys
+ if '--write' in sys.argv:
+    assert len(p.encode())<=5000
+    Path('sim/policy.py').write_text(p)

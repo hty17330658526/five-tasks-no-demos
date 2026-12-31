@@ -1,0 +1,17 @@
+{
+  "bytes": 3131,
+  "files": {
+    "assets/agilex_piper/piper.xml": "acda99733d0fc09ec8f750cf14dd8e1548414d4e51ec670c8ed88def3b410a97",
+    "bench.py": "0b94d6094a38526c91e9ca8c8e9d0de9026be3adbc11f2d9436559017ad96f0f",
+    "protocol/environment.sha256": "a14cfb014c22b780f9a1b22b9a63d2776b5ec62bf9c277ca886b3cc2a424d8f8",
+    "protocol/preregister.md": "eacab70651572e792818365f34f6e5930cd9d4497622620d267e9738316b9bf4",
+    "sim/env.py": "ad1a6060f4bc2ea24db872dc6d1418c675d5f57c2caf3d7bb9cbf734038efc3e",
+    "sim/eval.py": "6f3740baf475453aeda51557c1b79384bbcc02a669578e75a2e733d6894c985d",
+    "sim/letters.py": "691b4fbf10f3208398852590bc8aff9b06dc1da3372dbb2dbc605254315b3cf5",
+    "sim/policy.py": "f6da84173e2cd801f7d45e984dc0af977427689d6475b0d63f30ae9852f685e7"
+  },
+  "machine": "arm64",
+  "mujoco": "3.15.0",
+  "numpy": "2.2.6",
+  "python": "3.12.14"
+}

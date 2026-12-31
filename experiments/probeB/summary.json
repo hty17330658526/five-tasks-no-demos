@@ -1,0 +1,44 @@
+{
+  "episodes": 400,
+  "plan_digest": "e1d0da5596fb86d501c908304a80caf3e3b33796e5ac5ee4bbe97524b5ba46aa",
+  "records_digest": "d6d78d596793194b421cfdecc98aa4deedb68cced8a7b532d9e10385732a4652",
+  "resumed_at": 0,
+  "run_s": 34.57,
+  "stats": {
+    "jepa_arrange 0mm": {
+      "n": 50,
+      "ok": 50
+    },
+    "jepa_arrange 5mm": {
+      "n": 50,
+      "ok": 50
+    },
+    "jepa_perturb 0mm": {
+      "n": 50,
+      "ok": 46,
+      "timeout": 4
+    },
+    "jepa_perturb 5mm": {
+      "n": 50,
+      "ok": 37,
+      "timeout": 13
+    },
+    "marker_insert 0mm": {
+      "n": 50,
+      "ok": 50
+    },
+    "marker_insert 5mm": {
+      "n": 50,
+      "ok": 50
+    },
+    "rubiks_turn 0mm": {
+      "n": 50,
+      "ok": 50
+    },
+    "rubiks_turn 5mm": {
+      "n": 50,
+      "ok": 50
+    }
+  },
+  "workers": 8
+}

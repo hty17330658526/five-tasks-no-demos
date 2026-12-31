@@ -1,0 +1,11 @@
+from pathlib import Path
+src=Path("experiments/sense2/policy.txt").read_text()
+src=src.replace('  s.F=n.full(2,.035)','''  s.out=n.full((2,7),.035)
+  s.kp=n.array([13,12,11,10,24,30])
+  s.kd=n.array([.29,.365,.19,.028,.12,.04])
+  s.ff=n.array([.0625,.0625,.0625,.125,.15,.15])''')
+src=src[:src.index('  u=s.Y+')] + '''  s.out[:,:6]=s.Y+e*s.kp+h*s.kd+s.V*s.ff
+  return s.out.ravel()
+''' + src[src.index(' def glide'):]
+src=src.replace('s.F[j]=f','s.out[j,6]=f')
+Path('sim/policy.py').write_text(src)

@@ -1,0 +1,33 @@
+{
+  "episodes": 2500,
+  "plan_digest": "d35cc14fe96d46eb82364b42bbb024647cc606f571de869f6d89af7c2ccace0e",
+  "records_digest": "61829a298e7a8ae5d7f6b212a1245bcaf1ac489df51e03581c8482b91117dbd3",
+  "resumed_at": 0,
+  "run_s": 782.568,
+  "stats": {
+    "airpods_insert 8mm": {
+      "n": 500,
+      "ok": 500
+    },
+    "jepa_arrange 8mm": {
+      "n": 500,
+      "ok": 500
+    },
+    "jepa_perturb 8mm": {
+      "n": 500,
+      "ok": 500
+    },
+    "marker_insert 8mm": {
+      "n": 500,
+      "ok": 500
+    },
+    "rubiks_turn 8mm": {
+      "face turn or bimanual grip": 1,
+      "n": 500,
+      "ok": 379,
+      "right layer not restored": 11,
+      "unstable base": 109
+    }
+  },
+  "workers": 3
+}
